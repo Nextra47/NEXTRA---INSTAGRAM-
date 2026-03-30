@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXTRA · Instagram</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --bg:#0a0a0f;
+  --surface:#12121a;
+  --surface2:#1a1a26;
+  --border:#1e1e2e;
+  --red:#e02020;
+  --red2:#ff3333;
+  --blue:#1a6fff;
+  --blue2:#4d9fff;
+  --white:#f0f0f0;
+  --muted:#888;
+  --muted2:#555;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* ── ONDAS DE FUNDO ── */
+/* Gerenciadas via canvas JS */
+
+/* ── LAYOUT ── */
+.page{
+  position:relative;
+  z-index:1;
+  max-width:680px;
+  margin:0 auto;
+  padding:0 20px 80px;
+}
+
+/* ── HEADER ── */
+.header{
+  padding:40px 0 0;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo-icon{
+  width:38px;height:38px;
+  background:linear-gradient(135deg,var(--red),var(--blue));
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:900;color:#fff;
+  flex-shrink:0;
+}
+
+.logo-text{
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:1px;
+  color:#fff;
+}
+
+.logo-sub{
+  font-size:9px;
+  color:var(--muted2);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-top:1px;
+}
+
+/* ── HERO ── */
+.hero{
+  padding:52px 0 40px;
+}
+
+.hero-tag{
+  display:inline-block;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:16px;
+}
+
+.hero-title{
+  font-size:clamp(32px,7vw,54px);
+  font-weight:900;
+  line-height:1;
+  letter-spacing:-1px;
+  margin-bottom:6px;
+}
+
+.hero-title .red{color:var(--red2);}
+.hero-title .blue{color:var(--blue2);}
+
+.hero-sub{
+  font-size:14px;
+  color:var(--muted);
+  font-weight:400;
+  line-height:1.7;
+  max-width:480px;
+  margin-top:16px;
+}
+
+/* ── CARD ── */
+.card{
+  background: transparent;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:36px 32px;
+  animation:fadeUp 0.35s ease both;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(12px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ── STEP HEADER ── */
+.step-num{
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--muted2);
+  margin-bottom:8px;
+}
+
+.step-title{
+  font-size:clamp(22px,4vw,30px);
+  font-weight:800;
+  letter-spacing:-0.5px;
+  margin-bottom:6px;
+  line-height:1.1;
+}
+
+.step-sub{
+  font-size:13px;
+  color:var(--muted);
+  font-weight:400;
+  line-height:1.6;
+  margin-bottom:32px;
+}
+
+.sep{height:1px;background:var(--border);margin:24px 0;}
+
+/* ── FIELDS ── */
+.field{margin-bottom:24px;}
+
+.field-label{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+
+.req{color:var(--red2);}
+
+input[type="text"],
+input[type="tel"],
+select,
+textarea{
+  width:100%;
+  background: rgba(10,10,15,0.85);
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:#fff;
+  font-family:'Inter',sans-serif;
+  font-size:14px;
+  font-weight:400;
+  padding:13px 16px;
+  outline:none;
+  transition:border-color 0.2s,box-shadow 0.2s;
+  appearance:none;
+  -webkit-appearance:none;
+}
+
+input:focus,select:focus,textarea:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(26,111,255,0.12);
+}
+
+input::placeholder,textarea::placeholder{color:var(--muted2);font-weight:400;}
+
+select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23555' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  padding-right:36px;
+  cursor:pointer;
+}
+
+select option{background:#12121a;}
+textarea{resize:none;height:72px;line-height:1.6;}
+
+.err-msg{font-size:11px;color:var(--red2);margin-top:6px;display:none;}
+.err-msg.show{display:block;}
+
+/* ── NAV ── */
+.nav{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:32px;
+}
+
+.btn-back{
+  background:none;
+  border:1px solid var(--border);
+  color:var(--muted);
+  font-family:'Inter',sans-serif;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:13px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:border-color 0.2s,color 0.2s;
+  flex-shrink:0;
+}
+
+.btn-back:hover{border-color:#333;color:#fff;}
+
+.btn-next{
+  flex:1;
+  background:linear-gradient(90deg,var(--red),var(--blue));
+  color:#fff;
+  border:none;
+  font-family:'Inter',sans-serif;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:15px 24px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:opacity 0.2s,transform 0.1s;
+  position:relative;
+  overflow:hidden;
+}
+
+.btn-next::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(255,255,255,0.08),transparent);
+  pointer-events:none;
+}
+
+.btn-next:hover{opacity:0.9;}
+.btn-next:active{transform:scale(0.99);}
+
+/* ── SUCCESS ── */
+.success{display:none;animation:fadeUp 0.4s ease both;}
+.success.show{display:block;}
+
+.success-card{
+  background: transparent;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:48px 32px;
+  text-align:center;
+  margin-top:24px;
+}
+
+.success-icon{
+  width:64px;height:64px;
+  background:linear-gradient(135deg,var(--red),var(--blue));
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+  margin:0 auto 24px;
+}
+
+.success-title{
+  font-size:36px;
+  font-weight:900;
+  letter-spacing:-1px;
+  margin-bottom:12px;
+  line-height:1;
+}
+
+.success-title .red{color:var(--red2);}
+.success-title .blue{color:var(--blue2);}
+
+.success-sub{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.7;
+  max-width:360px;
+  margin:0 auto 32px;
+}
+
+.steps-list{
+  text-align:left;
+  border-top:1px solid var(--border);
+}
+
+.s-item{
+  display:flex;
+  gap:16px;
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+  align-items:center;
+}
+
+.s-dot{
+  width:8px;height:8px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--red),var(--blue));
+  flex-shrink:0;
+}
+
+.s-text{font-size:13px;color:var(--muted);font-weight:400;}
+
+/* ── FOOTER ── */
+.footer{
+  text-align:center;
+  font-size:11px;
+  color:var(--muted2);
+  margin-top:24px;
+  letter-spacing:0.5px;
+}
+
+@media(max-width:480px){
+  .card{padding:24px 20px;}
+}
+
+/* ── NEXTRA DESC BOX ── */
+.nextra-desc-box{
+  background:#0d0d0d;
+  border:1px solid rgba(26,111,255,0.25);
+  border-radius:10px;
+  padding:16px 18px;
+  margin:20px 0;
+}
+.nextra-desc-tag{
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--blue2);
+  margin-bottom:8px;
+}
+.nextra-desc-text{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.7;
+}
+</style>
+</head>
+<body>
+
+<!-- CANVAS ONDAS -->
+<canvas id="waveCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;"></canvas>
+
+<script>
+(function(){
+  const canvas = document.getElementById('waveCanvas');
+  const ctx = canvas.getContext('2d');
+
+  function resize(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const waves = [
+    { y: 0.10, amp: 120, freq: 0.0018, speed:  0.00015, phase: 0.0, r:200, g:10, b:10  },
+    { y: 0.28, amp: 100, freq: 0.0015, speed:  0.00012, phase: 2.1, r:10,  g:40, b:220 },
+    { y: 0.48, amp: 130, freq: 0.0020, speed:  0.00018, phase: 4.3, r:180, g:8,  b:8   },
+    { y: 0.68, amp: 110, freq: 0.0016, speed:  0.00013, phase: 1.5, r:10,  g:50, b:220 },
+    { y: 0.30, amp: 115, freq: 0.0017, speed: -0.00014, phase: 1.0, r:190, g:10, b:10  },
+    { y: 0.75, amp: 105, freq: 0.0019, speed: -0.00011, phase: 3.5, r:10,  g:35, b:210 },
+  ];
+
+  function getY(w, x, t){
+    return canvas.height * w.y
+      + Math.sin(x * w.freq + t * w.speed * 1000 + w.phase) * w.amp
+      + Math.sin(x * w.freq * 1.7 + t * w.speed * 800 + w.phase + 1) * w.amp * 0.3;
+  }
+
+  function drawBand(w, t){
+    const W = canvas.width;
+    ctx.beginPath();
+    for(let x = 0; x <= W; x += 2){
+      const y = getY(w, x, t);
+      x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = `rgb(${w.r},${w.g},${w.b})`;
+    ctx.lineWidth = 1.2;
+    ctx.shadowBlur = 0;
+    ctx.stroke();
+  }
+
+  let last = null;
+  let elapsed = 0;
+
+  function loop(ts){
+    if(!last) last = ts;
+    elapsed += (ts - last) * 0.001;
+    last = ts;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    waves.forEach(w => drawBand(w, elapsed));
+
+    requestAnimationFrame(loop);
+  }
+
+  requestAnimationFrame(loop);
+})();
+</script>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <div class="logo-text">NEXTRA</div>
+      <div class="logo-sub">Sua marca no próximo nível</div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">Para empresas que querem crescer</div>
+    <div class="hero-title">
+      <span class="red">ELEVE</span> O NÍVEL<br>
+      DA SUA <span class="blue">EMPRESA.</span>
+    </div>
+    <div class="nextra-desc-box">
+      <div class="nextra-desc-tag">O QUE É A NEXTRA</div>
+      <div class="nextra-desc-text">
+        A NEXTRA é uma agência focada 100% em resultados. Unimos estratégia,
+        criatividade e dados para transformar empresas comuns em referências no digital.
+      </div>
+    </div>
+    <div class="hero-sub">
+      Preencha as informações abaixo e receba uma estratégia personalizada
+      para o seu negócio — sem compromisso.
+    </div>
+  </div>
+
+  <!-- CARD -->
+  <div class="card">
+    <div class="step-title">Fale com a NEXTRA</div>
+    <div class="step-sub">Seus dados ficam seguros. Entraremos em contato pelo WhatsApp.</div>
+
+    <!-- Nome do decisor -->
+    <div class="field">
+      <div class="field-label">Nome do decisor <span class="req">*</span></div>
+      <input type="text" id="nome" placeholder="Ex: João Silva">
+      <div class="err-msg" id="e-nome">Informe seu nome</div>
+    </div>
+
+    <!-- Nome da empresa -->
+    <div class="field">
+      <div class="field-label">Nome da empresa <span class="req">*</span></div>
+      <input type="text" id="empresa" placeholder="Ex: Empresa XYZ">
+      <div class="err-msg" id="e-empresa">Informe o nome da empresa</div>
+    </div>
+
+    <!-- Instagram -->
+    <div class="field">
+      <div class="field-label">Instagram da empresa <span class="req">*</span></div>
+      <input type="text" id="instagram" placeholder="@suaempresa">
+      <div class="err-msg" id="e-instagram">Informe o Instagram da empresa</div>
+    </div>
+
+    <!-- WhatsApp -->
+    <div class="field">
+      <div class="field-label">WhatsApp <span class="req">*</span></div>
+      <input type="tel" id="whats" placeholder="(00) 00000-0000">
+      <div class="err-msg" id="e-whats">Informe seu WhatsApp (mínimo 10 dígitos)</div>
+    </div>
+
+    <!-- Cidade -->
+    <div class="field">
+      <div class="field-label">Cidade / Estado <span class="req">*</span></div>
+      <input type="text" id="cidade" placeholder="Ex: São Paulo – SP">
+      <div class="err-msg" id="e-cidade">Informe sua cidade</div>
+    </div>
+
+    <div class="nav">
+      <button class="btn-next" onclick="submit()" style="width:100%">Quero elevar minha empresa →</button>
+    </div>
+    <div style="text-align:center;font-size:11px;color:var(--muted2);margin-top:10px;">
+      Gratuito · Sem compromisso · Resposta em até 24h
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success" id="success">
+    <div class="success-card">
+      <div class="success-icon">✦</div>
+      <div class="success-title"><span class="red">Briefing</span><br><span class="blue">recebido.</span></div>
+      <div class="success-sub">A NEXTRA recebeu suas informações e vai entrar em contato pelo WhatsApp em até 24h.</div>
+      <div class="steps-list">
+        <div class="s-item"><div class="s-dot"></div><div class="s-text">Analisamos seu perfil e negócio</div></div>
+        <div class="s-item"><div class="s-dot"></div><div class="s-text">Entramos em contato pelo WhatsApp</div></div>
+        <div class="s-item"><div class="s-dot"></div><div class="s-text">Apresentamos uma estratégia personalizada</div></div>
+        <div class="s-item"><div class="s-dot"></div><div class="s-text">Você decide se quer começar</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">© 2026 Nextra. Todos os direitos reservados.</div>
+
+</div><!-- /page -->
+
+<script>
+function v(id){return(document.getElementById(id)?.value||'').trim();}
+function showE(id,s){const e=document.getElementById('e-'+id);if(e)e.classList.toggle('show',s);}
+
+function validate(){
+  let ok=true;
+  ['nome','empresa','instagram','cidade'].forEach(f=>{
+    const bad=!v(f);showE(f,bad);if(bad)ok=false;
+  });
+  const wVal=v('whats');
+  const wDigits=wVal.replace(/\D/g,'');
+  const wBad=!wVal||wDigits.length<10;
+  showE('whats',wBad);if(wBad)ok=false;
+  return ok;
+}
+
+function submit(){
+  if(!validate())return;
+  const btn=document.querySelector('.btn-next');
+  btn.disabled=true;
+  btn.textContent='Enviando...';
+
+  fetch('https://formspree.io/f/xvzvapvo',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({
+      Nome_Decisor: v('nome'),
+      Empresa:      v('empresa'),
+      Instagram:    v('instagram'),
+      WhatsApp:     v('whats'),
+      Cidade:       v('cidade'),
+      Origem:       'Instagram Bio'
+    })
+  })
+  .then(function(r){if(!r.ok)throw new Error('server');return r.json();})
+  .then(function(){
+    document.querySelector('.card').style.display='none';
+    document.querySelector('.hero').style.display='none';
+    document.getElementById('success').classList.add('show');
+  })
+  .catch(function(){
+    btn.disabled=false;
+    btn.textContent='Quero elevar minha empresa →';
+    alert('Erro ao enviar. Verifique sua conexão e tente novamente.');
+  });
+}
+</script>
+</body>
+</html>
